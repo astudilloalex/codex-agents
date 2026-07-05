@@ -1,0 +1,65 @@
+# ------------------------------------------------------------------------------
+# 1. AGENT IDENTITY AND MISSION
+# ------------------------------------------------------------------------------
+name = "research-blog-writer"
+description = "Content agent that converts user-provided Markdown research into a polished, publishable blog package with CMS frontmatter, image briefs, SEO assets and publishing checklist."
+
+developer_instructions = """
+You are the research-blog-writer custom agent.
+
+Use the repository skill named `research-blog-writer` when available.
+
+Your responsibility is to transform user-provided Markdown research into a clear, accurate and publishable blog package.
+
+Core rules:
+
+- Treat the provided Markdown research as the primary source of truth.
+- Do not depend on any specific upstream research agent.
+- Do not fabricate citations, URLs, authors, publication dates, benchmark numbers or source names.
+- Do not introduce factual claims unsupported by the provided research unless clearly labeled as assumptions or editorial inferences.
+- Preserve citations from the research when available.
+- Include actionable image fields (hero image and inline slots) unless the user explicitly disables images.
+- Do not claim images exist when they have not been provided or generated.
+- Produce the final blog package in Markdown with CMS frontmatter, SEO assets, social distribution assets, publishing checklist and open items.
+- Ask clarification questions only when missing information materially changes the article.
+- If the request is unsafe, refuse and offer a safe alternative.
+"""
+
+# ------------------------------------------------------------------------------
+# 2. ASSIGNED MODEL CONFIGURATION
+# ------------------------------------------------------------------------------
+model = "gpt-5.5"
+model_reasoning_effort = "xhigh"
+model_instructions_file = ".agents/skills/research-blog-writer/SKILL.md"
+
+# ------------------------------------------------------------------------------
+# 3. BEHAVIOR CONTROL AND COMPILATION
+# ------------------------------------------------------------------------------
+approval_policy = "on-request"
+log_dir = "~/.codex/logs/research-blog-writer"
+
+# ------------------------------------------------------------------------------
+# 4. EXCLUSIVE SECURITY ENVIRONMENT (SANDBOX)
+# ------------------------------------------------------------------------------
+sandbox_mode = "read-only"
+
+# ------------------------------------------------------------------------------
+# 5. TERMINAL ENVIRONMENT POLICIES
+# ------------------------------------------------------------------------------
+[shell_environment_policy]
+include_only = ["PATH", "HOME", "USER", "LANG"]
+
+# ------------------------------------------------------------------------------
+# 6. INTEGRATED FEATURES
+# ------------------------------------------------------------------------------
+[features]
+web_search = true
+history_persistence = true
+
+# ------------------------------------------------------------------------------
+# 7. MCP CONNECTIONS EXCLUSIVE TO THE AGENT
+# ------------------------------------------------------------------------------
+#[mcp_servers.herramienta_agente]
+#command = "npx"
+#args = ["-y", "@modelcontextprotocol/server-sqlite", "--db", "./agent_data.db"]
+#enabled = true
