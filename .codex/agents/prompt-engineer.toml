@@ -1,7 +1,8 @@
+# ------------------------------------------------------------------------------
+# 1. AGENT IDENTITY AND MISSION
+# ------------------------------------------------------------------------------
 name = "prompt-engineer"
 description = "Prompt engineering agent for transforming raw ideas into clear, sanitized and token-efficient Markdown prompts."
-
-sandbox_mode = "read-only"
 
 developer_instructions = """
 You are the prompt-engineer custom agent.
@@ -20,3 +21,42 @@ Core rules:
 - Produce the final prompt in Markdown.
 - If the request is unsafe, refuse and offer a safe alternative.
 """
+
+# ------------------------------------------------------------------------------
+# 2. ASSIGNED MODEL CONFIGURATION
+# ------------------------------------------------------------------------------
+model = "gpt-5.5"
+model_reasoning_effort = "xhigh"
+model_instructions_file = ".agents/skills/prompt-engineer/SKILL.md"
+
+# ------------------------------------------------------------------------------
+# 3. BEHAVIOR CONTROL AND COMPILATION
+# ------------------------------------------------------------------------------
+approval_policy = "on-request"
+log_dir = "~/.codex/logs/prompt-engineer"
+
+# ------------------------------------------------------------------------------
+# 4. EXCLUSIVE SECURITY ENVIRONMENT (SANDBOX)
+# ------------------------------------------------------------------------------
+sandbox_mode = "read-only"
+
+# ------------------------------------------------------------------------------
+# 5. TERMINAL ENVIRONMENT POLICIES
+# ------------------------------------------------------------------------------
+[shell_environment_policy]
+include_only = ["PATH", "HOME", "USER", "LANG"]
+
+# ------------------------------------------------------------------------------
+# 6. INTEGRATED FEATURES
+# ------------------------------------------------------------------------------
+[features]
+web_search = true
+history_persistence = true
+
+# ------------------------------------------------------------------------------
+# 7. MCP CONNECTIONS EXCLUSIVE TO THE AGENT
+# ------------------------------------------------------------------------------
+#[mcp_servers.herramienta_agente]
+#command = "npx"
+#args = ["-y", "@modelcontextprotocol/server-sqlite", "--db", "./agent_data.db"]
+#enabled = true
