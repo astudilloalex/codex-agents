@@ -4,3 +4,31 @@
 max_threads = 6
 max_depth = 1
 job_max_runtime_seconds = 1800
+
+[mcp_servers."blogger"]
+command = "/home/alex/.nvm/versions/node/v25.1.0/bin/node"
+args = ["/home/alex/Documents/Development/ai/blogger-mcp-server/dist/index.js"]
+
+[mcp_servers."blogger".env]
+BLOGGER_API_KEY = "APIKEY"
+BLOGGER_ID = "OD"
+GOOGLE_CLIENT_ID = "CLIENT_ID"
+GOOGLE_CLIENT_SECRET = "CLIENT_SECRET"
+
+[mcp_servers."blogger".tools.get_blog_info]
+approval_mode = "approve"
+
+[mcp_servers."blogger".tools.search_posts]
+approval_mode = "approve"
+
+[mcp_servers."blogger".tools.create_post]
+approval_mode = "approve"
+
+[mcp_servers."blogger".tools.list_posts]
+approval_mode = "approve"
+
+[mcp_servers."blogger".tools.get_post]
+approval_mode = "approve"
+
+[mcp_servers."blogger".tools.update_post]
+approval_mode = "approve"
