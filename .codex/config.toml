@@ -1,9 +1,12 @@
 # .codex/config.toml
 
+[features]
+multi_agent = true
+
 [agents]
 max_threads = 6
 max_depth = 1
-job_max_runtime_seconds = 1800
+job_max_runtime_seconds = 5000
 
 [mcp_servers."blogger"]
 command = "/home/alex/.nvm/versions/node/v25.1.0/bin/node"
@@ -32,3 +35,7 @@ approval_mode = "approve"
 
 [mcp_servers."blogger".tools.update_post]
 approval_mode = "approve"
+
+[agents."as-is-documentation-agent"]
+description = "Documents existing software systems before modernization or migration by extracting evidence-based AS-IS documentation from source code, configuration, database scripts, logs, manuals, screenshots, reports and other artifacts."
+config_file = "./agents/as-is-documentation-agent.toml"
